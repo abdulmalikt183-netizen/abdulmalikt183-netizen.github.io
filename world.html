@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>A world for you - Swords and Sultans</title>
+<meta property="og:title" content="Swords and Sultans: Medieval Rise">
+<meta property="og:description" content="A friend made this for you. Tap to play it.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle at 50% 0,#2b3a5c 0,#14161d 60%,#0c0d11 100%);color:#f1e9d6;font:18px/1.5 system-ui,Roboto,sans-serif}
+main{width:100%;max-width:440px;text-align:center;background:#15130fe6;border:1px solid #8a6a2c;border-radius:14px;padding:28px 22px;box-shadow:0 12px 40px #0009}
+h1{font:600 28px/1.2 Georgia,serif;color:#e6c36a;margin:0 0 4px}
+.sub{color:#b9ad93;font-size:15px;margin:0 0 20px}
+p{margin:0 0 18px}
+.b{display:block;width:100%;min-height:54px;padding:14px;margin:0 0 12px;border-radius:10px;border:1px solid #8a6a2c;font:600 18px/1.4 system-ui,Roboto,sans-serif;text-decoration:none;color:#f1e9d6;background:#2a2620;cursor:pointer}
+.go{background:#7a5a1e;border-color:#e6c36a;color:#fff}
+.b:focus-visible{outline:3px solid #fff}
+.how{color:#b9ad93;font-size:15px;text-align:left;margin:18px 0 0;padding-left:20px}
+textarea{width:100%;height:84px;margin:0 0 12px;background:#0c0d11;color:#b9ad93;border:1px solid #4a3d22;border-radius:8px;padding:8px;font:12px/1.4 monospace;word-break:break-all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Swords and Sultans</h1>
+<p class="sub">Medieval Rise</p>
+<div id="ok" hidden>
+<p id="what">A friend made a world for you.</p>
+<a class="b go" id="open" href="#">Open in the game</a>
+<a class="b" id="shop1" href="#">Get the game on Google Play</a>
+<button class="b" id="copy" type="button">Copy the code</button>
+<textarea id="code" readonly hidden aria-label="The code"></textarea>
+<ol class="how">
+<li>You have the game: tap <b>Open in the game</b>.</li>
+<li>You do not have it yet: install it, come back to this page and tap <b>Open in the game</b>.</li>
+<li>It does not open: tap <b>Copy the code</b>, then in the game choose Sandbox and add a friend's world or battle.</li>
+</ol>
+</div>
+<div id="no" hidden>
+<p>This link is not complete. Ask your friend to send it again.</p>
+<a class="b go" id="shop2" href="#">Get the game on Google Play</a>
+</div>
+</main>
+<script>
+(function () {
+  var APP = "com.swordsofempires.medieval", SHOP = "https://play.google.com/store/apps/details?id=" + APP;
+  var el = function (i) { return document.getElementById(i); };
+  function show() {
+    // the code stands behind the # and is never sent to a server. Only letters a code can have are let through.
+    var m = /SN([SB])\d+\.[A-Za-z0-9_-]+\.[0-9a-f]{8}/.exec(location.hash), code = m ? m[0] : "";
+    el("shop1").href = el("shop2").href = SHOP; el("ok").hidden = !code; el("no").hidden = !!code; if (!code) return;
+    if (m[1] === "B") el("what").textContent = "A friend made a battle for you. Can you win it with three stars?";
+    else el("what").textContent = "A friend made a world for you.";
+    el("open").href = "intent://world/" + code + "#Intent;scheme=swordsandsultans;package=" + APP + ";S.browser_fallback_url=" + encodeURIComponent(SHOP) + ";end";
+    el("code").value = code;
+  }
+  function seen() { el("code").hidden = false; el("code").focus(); el("code").select(); }
+  el("copy").addEventListener("click", function () {
+    var b = el("copy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy the code"; }, 2000); };
+    var other = function () { seen(); try { if (document.execCommand("copy")) done(); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el("code").value).then(done, other); else other();
+  });
+  window.addEventListener("hashchange", show); show();
+})();
+</script>
+</body>
+</html>
